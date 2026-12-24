@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Mode nuit pour eBay",
+  "short_name": "Mode nuit eBay",
+  "version": "1.0.1",
+  "description": "Un vrai thème sombre pour eBay : recherche, annonces et descriptions des vendeurs. Extension non officielle.",
+  "minimum_chrome_version": "111",
+  "icons": { "16": "icons/on-16.png", "32": "icons/on-32.png", "48": "icons/on-48.png", "128": "icons/on-128.png" },
+  "action": {
+    "default_title": "Mode nuit pour eBay",
+    "default_popup": "popup/popup.html",
+    "default_icon": { "16": "icons/on-16.png", "32": "icons/on-32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "commands": {
+    "basculer": { "suggested_key": { "default": "Alt+Shift+N" }, "description": "Activer ou couper le mode nuit" }
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://*.ebaystatic.com/*"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.ebay.fr/*", "https://*.ebay.com/*", "https://*.ebay.de/*", "https://*.ebay.co.uk/*",
+        "https://*.ebay.it/*", "https://*.ebay.es/*", "https://*.ebay.be/*", "https://*.ebay.ch/*",
+        "https://*.ebay.at/*", "https://*.ebay.nl/*", "https://*.ebay.ie/*", "https://*.ebay.pl/*",
+        "https://*.ebay.ca/*", "https://*.ebay.com.au/*", "https://*.ebay.com.hk/*", "https://*.ebay.com.sg/*",
+        "https://*.ebay.com.my/*", "https://*.ebay.ph/*", "https://*.ebaydesc.com/*"
+      ],
+      "js": ["settings.js", "engine.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

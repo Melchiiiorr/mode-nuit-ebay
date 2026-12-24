@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mode nuit pour eBay</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Mode nuit</h1>
+    <p id="etat" aria-live="polite"></p>
+  </div>
+  <label class="lune" title="Activer ou couper le mode nuit">
+    <input type="checkbox" id="on" role="switch" aria-label="Mode nuit">
+    <span aria-hidden="true"><i></i></span>
+  </label>
+</header>
+
+<main id="reglages">
+  <fieldset class="teintes">
+    <legend>Teinte</legend>
+    <label data-pal="anthracite"><input type="radio" name="pal" value="anthracite"><span class="mini"><b></b><u></u><u></u><s></s></span><em>Anthracite</em></label>
+    <label data-pal="noir"><input type="radio" name="pal" value="noir"><span class="mini"><b></b><u></u><u></u><s></s></span><em>Noir pur</em></label>
+    <label data-pal="nuit"><input type="radio" name="pal" value="nuit"><span class="mini"><b></b><u></u><u></u><s></s></span><em>Bleu nuit</em></label>
+  </fieldset>
+
+  <div class="ligne photos">
+    <label for="img">Luminosité des photos</label>
+    <output id="valeur" for="img"></output>
+    <input type="range" id="img" min="50" max="100" step="5">
+    <small>Survole une photo pour la voir à 100 %.</small>
+  </div>
+
+  <label class="ligne choix">
+    <span>Descriptions des vendeurs<small>Assombrit aussi le texte de l'annonce.</small></span>
+    <input type="checkbox" id="desc" role="switch">
+  </label>
+  <label class="ligne choix">
+    <span>Suivre l'ordinateur<small>Sombre seulement si ton système l'est.</small></span>
+    <input type="checkbox" id="auto" role="switch">
+  </label>
+</main>
+
+<footer><span><kbd>Alt</kbd><kbd>Maj</kbd><kbd>N</kbd> pour basculer</span><span>Non officiel</span></footer>
+<script src="../settings.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

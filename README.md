@@ -1,0 +1,29 @@
+# Mode nuit pour eBay
+
+Un thème sombre pour eBay, pour Chrome, Edge, Brave et Opera. Extension non officielle, sans lien avec eBay.
+
+- Convertit les couleurs une par une : les photos, le logo et les bannières gardent les leurs
+- Trois teintes : anthracite, noir pur, bleu nuit
+- Luminosité des photos réglable
+- Descriptions des vendeurs et graphiques de l'espace vendeur en sombre
+- Éditeur d'annonce et impressions laissés en clair
+- Raccourci `Alt + Maj + N`, ou suivi du thème de l'ordinateur
+
+## Installation
+
+1. Télécharge le dépôt (**Code > Download ZIP**) et décompresse-le dans un dossier que tu gardes.
+2. Ouvre `chrome://extensions` et active le **Mode développeur**.
+3. Clique sur **Charger l'extension non empaquetée** et choisis le dossier.
+4. Recharge les onglets eBay déjà ouverts.
+
+## Fichiers
+
+| Fichier | Rôle |
+| --- | --- |
+| `engine.js` | Convertit les feuilles de style, les styles directs et les graphiques |
+| `content.js` | Applique les réglages dès le début du chargement |
+| `background.js` | Raccourci clavier, icône, lecture des feuilles de style bloquées |
+| `settings.js` | Réglages par défaut |
+| `popup/` | Fenêtre de réglages |
+
+Les réglages restent dans le navigateur. L'extension n'envoie aucune donnée.

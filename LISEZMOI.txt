@@ -1,0 +1,12 @@
+MODE NUIT POUR EBAY 1.0.1
+
+Installation (Chrome, Edge, Brave, Opera)
+1. Garde ce dossier à un endroit où il restera : le navigateur le relit à chaque démarrage.
+2. Ouvre chrome://extensions (ou edge://extensions).
+3. Active le "Mode développeur".
+4. Clique sur "Charger l'extension non empaquetée" et choisis ce dossier.
+5. Recharge tes onglets eBay déjà ouverts.
+
+Raccourci : Alt + Maj + N. Il se change sur chrome://extensions/shortcuts
+Tes réglages restent dans ton navigateur ; l'extension n'envoie aucune donnée.
+Extension non officielle, sans lien avec eBay.
