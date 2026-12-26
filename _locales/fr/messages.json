@@ -1,14 +1,14 @@
 {
   "nom": {
-    "message": "Mode nuit pour eBay"
+    "message": "Dark Mode for eBay"
   },
   "court": {
-    "message": "Mode nuit eBay"
+    "message": "eBay Dark Mode"
   },
   "desc": {
     "message": "Un vrai thème sombre pour eBay : recherche, annonces et descriptions des vendeurs. Extension non officielle."
   },
   "basculer": {
-    "message": "Activer ou couper le mode nuit"
+    "message": "Activer ou couper le mode sombre"
   }
 }

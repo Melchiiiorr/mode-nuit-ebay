@@ -1,4 +1,4 @@
-/* Mode nuit pour eBay - moteur de thème.
+/* Dark Mode for eBay - moteur de thème.
  * Convertit les feuilles de style de la page (fonds clairs -> sombres, textes sombres -> clairs)
  * et place chaque version convertie juste après l'originale, pour garder le même ordre de priorité. */
 (() => {

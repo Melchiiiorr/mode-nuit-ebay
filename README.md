@@ -1,38 +1,44 @@
-# Mode nuit pour eBay
+# Dark Mode for eBay
 
-*English: an unofficial dark theme for eBay (Chrome, Edge, Brave, Opera). The interface is available in French and English. Download the repository, open `chrome://extensions`, turn on Developer mode and load the folder with "Load unpacked".*
+An unofficial dark theme for eBay, for Chrome, Edge, Brave and Opera. Not affiliated with eBay. [Version française plus bas](#français).
 
-Un thème sombre pour eBay, pour Chrome, Edge, Brave et Opera. Extension non officielle, sans lien avec eBay.
+- Converts colours one by one: photos, the logo and banners keep theirs
+- Three shades: charcoal, pure black, midnight blue
+- Adjustable photo brightness
+- Dark seller descriptions and Seller Hub charts
+- The listing editor and printouts stay light
+- Interface in English and French
+- `Alt + Shift + N` to toggle, or match your computer's theme
 
-- Convertit les couleurs une par une : les photos, le logo et les bannières gardent les leurs
-- Trois teintes : anthracite, noir pur, bleu nuit
-- Luminosité des photos réglable
-- Descriptions des vendeurs et graphiques de l'espace vendeur en sombre
-- Éditeur d'annonce et impressions laissés en clair
-- Interface en français et en anglais
-- Raccourci `Alt + Maj + N`, ou suivi du thème de l'ordinateur
+## Install
 
-## Installation
+1. Download the repository (**Code > Download ZIP**) and unzip it in a folder you will keep.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the folder.
+4. Reload any open eBay tabs.
+
+## Files
+
+| File | Role |
+| --- | --- |
+| `engine.js` | Converts style sheets, inline styles and charts |
+| `content.js` | Applies the settings as the page starts loading |
+| `background.js` | Keyboard shortcut, icon, style sheets the page cannot read |
+| `settings.js` | Default settings |
+| `textes.js`, `_locales/` | English and French text |
+| `popup/` | Settings window |
+
+Settings stay in your browser and no data is sent. See the [privacy policy](PRIVACY.md).
+
+The extension is free and complete. If you find it useful, you can [buy me a coffee](https://ko-fi.com/melchiorczr).
+
+## Français
+
+Un thème sombre non officiel pour eBay. L'interface est en français et en anglais.
 
 1. Télécharge le dépôt (**Code > Download ZIP**) et décompresse-le dans un dossier que tu gardes.
 2. Ouvre `chrome://extensions` et active le **Mode développeur**.
 3. Clique sur **Charger l'extension non empaquetée** et choisis le dossier.
 4. Recharge les onglets eBay déjà ouverts.
 
-## Fichiers
-
-| Fichier | Rôle |
-| --- | --- |
-| `engine.js` | Convertit les feuilles de style, les styles directs et les graphiques |
-| `content.js` | Applique les réglages dès le début du chargement |
-| `background.js` | Raccourci clavier, icône, lecture des feuilles de style bloquées |
-| `settings.js` | Réglages par défaut |
-| `textes.js`, `_locales/` | Textes en français et en anglais |
-| `popup/` | Fenêtre de réglages |
-
-Les réglages restent dans le navigateur. L'extension n'envoie aucune donnée.
-Voir la [politique de confidentialité](CONFIDENTIALITE.md).
-
-## Soutenir
-
-L'extension est gratuite et complète. Si elle t'est utile, tu peux [m'offrir un café](https://ko-fi.com/melchiorczr).
+Raccourci : `Alt + Maj + N`.

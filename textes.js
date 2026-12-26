@@ -1,7 +1,7 @@
 /* Textes de l'interface, en français et en anglais */
 globalThis.EBN_TEXTES = {
   fr: {
-    nom: 'Mode nuit pour eBay', titre: 'Mode nuit', basculer: 'Activer ou couper le mode nuit',
+    nom: 'Dark Mode for eBay', titre: 'Mode sombre', basculer: 'Activer ou couper le mode sombre',
     clair: 'eBay est en clair', sombre: 'eBay est en sombre', pause: 'En pause : ton système est en clair',
     teinte: 'Teinte', anthracite: 'Anthracite', noir: 'Noir pur', nuit: 'Bleu nuit',
     photos: 'Luminosité des photos', photosAide: 'Survole une photo pour la voir à 100 %.',
@@ -11,7 +11,7 @@ globalThis.EBN_TEXTES = {
     actif: 'activé', coupe: 'coupé'
   },
   en: {
-    nom: 'Night Mode for eBay', titre: 'Night mode', basculer: 'Turn night mode on or off',
+    nom: 'Dark Mode for eBay', titre: 'Dark mode', basculer: 'Turn dark mode on or off',
     clair: 'eBay is light', sombre: 'eBay is dark', pause: 'Paused: your system is in light mode',
     teinte: 'Shade', anthracite: 'Charcoal', noir: 'Pure black', nuit: 'Midnight blue',
     photos: 'Photo brightness', photosAide: 'Hover over a photo to see it at 100%.',
