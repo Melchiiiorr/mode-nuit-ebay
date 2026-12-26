@@ -4,5 +4,6 @@ globalThis.EBN_DEFAUTS = {
   auto: false,         // suivre le thème clair/sombre de l'ordinateur
   pal: 'anthracite',   // anthracite | noir | nuit
   img: 90,             // luminosité des photos, en %
-  desc: true           // assombrir aussi les descriptions des vendeurs
+  desc: true,          // assombrir aussi les descriptions des vendeurs
+  lang: ''             // fr | en ; vide = langue du navigateur
 };

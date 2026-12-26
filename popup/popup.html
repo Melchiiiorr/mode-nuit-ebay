@@ -8,46 +8,53 @@
 <body>
 <header>
   <div>
-    <h1>Mode nuit</h1>
+    <h1 data-t="titre">Mode nuit</h1>
     <p id="etat" aria-live="polite"></p>
   </div>
-  <label class="lune" title="Activer ou couper le mode nuit">
-    <input type="checkbox" id="on" role="switch" aria-label="Mode nuit">
+  <label class="lune" data-t-title="basculer">
+    <input type="checkbox" id="on" role="switch" data-t-label="titre">
     <span aria-hidden="true"><i></i></span>
   </label>
 </header>
 
 <main id="reglages">
   <fieldset class="teintes">
-    <legend>Teinte</legend>
-    <label data-pal="anthracite"><input type="radio" name="pal" value="anthracite"><span class="mini"><b></b><u></u><u></u><s></s></span><em>Anthracite</em></label>
-    <label data-pal="noir"><input type="radio" name="pal" value="noir"><span class="mini"><b></b><u></u><u></u><s></s></span><em>Noir pur</em></label>
-    <label data-pal="nuit"><input type="radio" name="pal" value="nuit"><span class="mini"><b></b><u></u><u></u><s></s></span><em>Bleu nuit</em></label>
+    <legend data-t="teinte">Teinte</legend>
+    <label data-pal="anthracite"><input type="radio" name="pal" value="anthracite"><span class="mini"><b></b><u></u><u></u><s></s></span><em data-t="anthracite">Anthracite</em></label>
+    <label data-pal="noir"><input type="radio" name="pal" value="noir"><span class="mini"><b></b><u></u><u></u><s></s></span><em data-t="noir">Noir pur</em></label>
+    <label data-pal="nuit"><input type="radio" name="pal" value="nuit"><span class="mini"><b></b><u></u><u></u><s></s></span><em data-t="nuit">Bleu nuit</em></label>
   </fieldset>
 
   <div class="ligne photos">
-    <label for="img">Luminosité des photos</label>
+    <label for="img" data-t="photos">Luminosité des photos</label>
     <output id="valeur" for="img"></output>
     <input type="range" id="img" min="50" max="100" step="5">
-    <small>Survole une photo pour la voir à 100 %.</small>
+    <small data-t="photosAide">Survole une photo pour la voir à 100 %.</small>
   </div>
 
   <label class="ligne choix">
-    <span>Descriptions des vendeurs<small>Assombrit aussi le texte de l'annonce.</small></span>
+    <span><span data-t="desc">Descriptions des vendeurs</span><small data-t="descAide">Assombrit aussi le texte de l'annonce.</small></span>
     <input type="checkbox" id="desc" role="switch">
   </label>
   <label class="ligne choix">
-    <span>Suivre l'ordinateur<small>Sombre seulement si ton système l'est.</small></span>
+    <span><span data-t="auto">Suivre l'ordinateur</span><small data-t="autoAide">Sombre seulement si ton système l'est.</small></span>
     <input type="checkbox" id="auto" role="switch">
   </label>
 </main>
 
+<div class="bas">
 <a class="cafe" href="https://ko-fi.com/melchiorczr" target="_blank" rel="noopener noreferrer">
   <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h11v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM14 9h1.5a2 2 0 0 1 0 5H14M6.5 5V3M10.500 5V3"/></svg>
-  Offrir un café
+  <span data-t="cafe">Offrir un café</span>
 </a>
-<footer><span><kbd>Alt</kbd><kbd>Maj</kbd><kbd>N</kbd> pour basculer</span><span>Non officiel</span></footer>
+<div class="langue" role="radiogroup" data-t-label="langue">
+  <label title="Français"><input type="radio" name="lang" value="fr" aria-label="Français"><span>FR</span></label>
+  <label title="English"><input type="radio" name="lang" value="en" aria-label="English"><span>EN</span></label>
+</div>
+</div>
+<footer><span><kbd>Alt</kbd><kbd data-t="maj">Maj</kbd><kbd>N</kbd> <span data-t="raccourci">pour basculer</span></span><span data-t="nonOfficiel">Non officiel</span></footer>
 <script src="../settings.js"></script>
+<script src="../textes.js"></script>
 <script src="popup.js"></script>
 </body>
 </html>

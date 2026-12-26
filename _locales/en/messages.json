@@ -1,0 +1,14 @@
+{
+  "nom": {
+    "message": "Night Mode for eBay"
+  },
+  "court": {
+    "message": "eBay Night Mode"
+  },
+  "desc": {
+    "message": "A real dark theme for eBay: search, listings and seller descriptions. Unofficial extension."
+  },
+  "basculer": {
+    "message": "Turn night mode on or off"
+  }
+}
