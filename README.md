@@ -27,3 +27,8 @@ Un thème sombre pour eBay, pour Chrome, Edge, Brave et Opera. Extension non off
 | `popup/` | Fenêtre de réglages |
 
 Les réglages restent dans le navigateur. L'extension n'envoie aucune donnée.
+Voir la [politique de confidentialité](CONFIDENTIALITE.md).
+
+## Soutenir
+
+L'extension est gratuite et complète. Si elle t'est utile, tu peux [m'offrir un café](https://ko-fi.com/melchiorczr).

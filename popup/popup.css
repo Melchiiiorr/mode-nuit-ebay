@@ -60,6 +60,9 @@ input[type=range] { width: 100%; margin: 2px 0 0; accent-color: var(--actif); cu
 .choix input:checked { background: #0968f6; }
 .choix input:checked::before { transform: translate(19px, 3px); }
 
+.cafe { display: flex; justify-content: center; align-items: center; gap: 7px; margin-bottom: 13px; padding: 7px; border: 1px solid var(--trait); border-radius: 9px; background: var(--haut); color: var(--texte); font-size: 13px; text-decoration: none; }
+.cafe:hover { border-color: var(--doux); }
+
 footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--trait); padding-top: 11px; color: var(--doux); font-size: 12px; }
 kbd { font: inherit; padding: 1px 6px; margin-right: 3px; border-radius: 5px; background: var(--haut); border: 1px solid var(--trait); color: var(--texte); }
 
