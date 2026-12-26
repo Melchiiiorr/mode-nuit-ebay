@@ -267,6 +267,7 @@ html[data-ebn] [data-ebn-fill]{fill:var(--ebn-fill)!important}
 html[data-ebn] [data-ebn-stroke]{stroke:var(--ebn-stroke)!important}
 html[data-ebn] :is([contenteditable=""],[contenteditable=true]){background-color:#fff!important;color:#191919!important;color-scheme:light}
 html[data-ebn] iframe:is(:not([src]),[src=""],[src^="about:"],[src^="javascript:"],[srcdoc]){background-color:#fff;color-scheme:light}
+html[data-ebn] img:is([src*="/carrier-logos/"],[src*="paypal" i]){background-color:#fff;border-radius:3px;box-shadow:0 0 0 4px #fff}
 html[data-ebn] :is([role=menu],[role=listbox],.menu__menu,.listbox__listbox,.listbox-button__listbox,.filter-menu__menu,.infotip__mask,.tooltip__mask,.tourtip__mask,.lightbox-dialog__window,.panel-dialog__window,.drawer-dialog__window,.gh-flyout__dialog,.ui-autocomplete){background-color:${up};border-color:${ln}}
 html[data-ebn] :is(${photo}){filter:brightness(${o.img / 100});transition:filter .2s}
 html[data-ebn] :is(${photo}):hover,html[data-ebn] a:hover :is(${photo}),html[data-ebn] :is(.lightbox-dialog,[aria-modal=true]) :is(${photo}){filter:none}
@@ -305,13 +306,28 @@ html[data-ebn] :is(${photo}):hover,html[data-ebn] a:hover :is(${photo}),html[dat
       try { const t = await loader(node.href); if (e.base !== node.href) return; e.css = t; } catch { return; }
     } else {
       let t = node.textContent;
-      if (!t.trim()) { try { t = [...(node.sheet?.cssRules || [])].map((r) => r.cssText).join('\n'); } catch { t = ''; } }
-      if (e.css === t) return;
+      e.live = !t.trim();
+      if (e.live) { watch(); try { t = [...(node.sheet?.cssRules || [])].map((r) => r.cssText).join('\n'); } catch { t = ''; } }
+      if (e.live) e.count = node.sheet?.cssRules.length || 0;
+      if (e.css === t) { src.set(node, e); return; }
       e.css = t;
       e.base = null;
       src.set(node, e);
     }
     if (on) render(node);
+  }
+
+  /* Feuilles remplies règle par règle en JavaScript (Emotion, sur Packlink) : aucune mutation du DOM ne les
+   * signale. On compare leur nombre de règles à chaque changement de la page, avec un contrôle périodique. */
+  let timer = 0;
+  const liveMo = new MutationObserver(refresh);
+  function refresh() {
+    for (const [n, e] of [...src]) if (e.live && n.isConnected && (n.sheet?.cssRules.length || 0) !== e.count) sheet(n);
+  }
+  function watch() {
+    if (timer || !on) return;
+    timer = setInterval(refresh, 400);
+    liveMo.observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
   }
 
   const HOT = /color|background|border|fill|stroke/i;
@@ -397,7 +413,7 @@ html[data-ebn] :is(${photo}):hover,html[data-ebn] a:hover :is(${photo}),html[dat
     base.id = 'ebn-base';
     base.textContent = baseCss(opt);
     (document.head || r).append(base);
-    for (const n of [...src.keys()]) render(n);
+    for (const [n, e] of [...src]) { render(n); if (e.live) watch(); }
     scan(r);
     mo.observe(document, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['style', 'bgcolor', 'fill', 'stroke', 'rel', 'href', 'media'] });
   }
@@ -405,6 +421,9 @@ html[data-ebn] :is(${photo}):hover,html[data-ebn] a:hover :is(${photo}),html[dat
     if (!on) return;
     on = false;
     mo.disconnect();
+    liveMo.disconnect();
+    clearInterval(timer);
+    timer = 0;
     base.remove();
     document.documentElement.removeAttribute('data-ebn');
     for (const e of src.values()) { e.copy?.remove(); e.copy = null; }

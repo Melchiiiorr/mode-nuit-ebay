@@ -1,4 +1,4 @@
-MODE NUIT POUR EBAY 1.0.1
+MODE NUIT POUR EBAY 1.0.2
 
 Installation (Chrome, Edge, Brave, Opera)
 1. Garde ce dossier à un endroit où il restera : le navigateur le relit à chaque démarrage.
