@@ -279,6 +279,15 @@ html[data-ebn] :is(${photo}):hover,html[data-ebn] a:hover :is(${photo}),html[dat
   const seen = new WeakMap();
   let on = false, opt = null, base = null, loader = null;
 
+  /* La version sombre se place juste après l'originale. Si le site la supprime en finissant de construire la
+   * page (boutiques eBay), elle va en fin de document, hors des zones que le site gère. */
+  function place(node, e) {
+    if (!e.far) { if (node.nextSibling !== e.copy) node.after(e.copy); }
+    else if (e.copy.parentNode !== document.documentElement) document.documentElement.append(e.copy);
+  }
+  function rescue() {
+    for (const [n, e] of src) if (e.copy && n.isConnected && !e.copy.isConnected) { e.far = true; place(n, e); }
+  }
   function render(node) {
     const e = src.get(node);
     if (!e) return;
@@ -293,7 +302,7 @@ html[data-ebn] :is(${photo}):hover,html[data-ebn] a:hover :is(${photo}),html[dat
     if (!e.copy) { e.copy = document.createElement('style'); e.copy.setAttribute('data-ebn-copy', ''); }
     e.copy.textContent = out;
     e.copy.media = node.media || '';
-    if (node.nextSibling !== e.copy) node.after(e.copy);
+    place(node, e);
   }
   async function sheet(node) {
     if (node.hasAttribute('data-ebn-copy') || node.id === 'ebn-base') return;
@@ -388,6 +397,7 @@ html[data-ebn] :is(${photo}):hover,html[data-ebn] a:hover :is(${photo}),html[dat
     for (const e of root.querySelectorAll(HAS)) inline(e);
   }
   const mo = new MutationObserver((list) => {
+    let lost = false;
     for (const m of list) {
       if (m.type === 'attributes') {
         const t = m.target;
@@ -399,6 +409,11 @@ html[data-ebn] :is(${photo}):hover,html[data-ebn] a:hover :is(${photo}),html[dat
       if (s?.localName === 'style') { if (s instanceof HTMLElement) sheet(s); continue; }
       for (const x of m.addedNodes) if (x.isConnected) scan(x);
       for (const x of m.removedNodes) if (src.has(x) && !x.isConnected) render(x);
+      if (m.removedNodes.length) lost = true;
+    }
+    if (lost) {
+      for (const [n, e] of [...src]) if (e.far && !n.isConnected) render(n);
+      rescue();
     }
   });
 
