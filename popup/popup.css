@@ -60,7 +60,7 @@ input[type=range] { width: 100%; margin: 2px 0 0; accent-color: var(--actif); cu
 .choix input:checked { background: #0968f6; }
 .choix input:checked::before { transform: translate(19px, 3px); }
 
-.bas { display: flex; gap: 8px; margin-bottom: 13px; }
+.bas { display: flex; gap: 8px; margin-bottom: 10px; }
 .langue { display: flex; padding: 3px; border: 1px solid var(--trait); border-radius: 9px; background: var(--haut); font-size: 12px; font-weight: 600; }
 .langue label { position: relative; display: flex; cursor: pointer; }
 .langue input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
@@ -69,6 +69,11 @@ input[type=range] { width: 100%; margin: 2px 0 0; accent-color: var(--actif); cu
 .langue :focus-visible + span { outline: 2px solid var(--actif); outline-offset: 2px; }
 .cafe { flex: 1; display: flex; justify-content: center; align-items: center; gap: 7px; padding: 7px; border: 1px solid var(--trait); border-radius: 9px; background: var(--haut); color: var(--texte); font-size: 13px; text-decoration: none; }
 .cafe:hover { border-color: var(--doux); }
+
+.projets { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; color: var(--doux); font-size: 12px; }
+.projets span { margin-right: auto; }
+.projets a { padding: 3px 9px; border: 1px solid var(--trait); border-radius: 7px; color: var(--texte); text-decoration: none; }
+.projets a:hover { border-color: var(--doux); }
 
 footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--trait); padding-top: 11px; color: var(--doux); font-size: 12px; }
 kbd { font: inherit; padding: 1px 6px; margin-right: 3px; border-radius: 5px; background: var(--haut); border: 1px solid var(--trait); color: var(--texte); }

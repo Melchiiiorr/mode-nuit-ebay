@@ -8,6 +8,7 @@ globalThis.EBN_TEXTES = {
     desc: 'Descriptions des vendeurs', descAide: "Assombrit aussi le texte de l'annonce.",
     auto: "Suivre l'ordinateur", autoAide: "Sombre seulement si ton système l'est.",
     cafe: 'Offrir un café', langue: 'Langue', maj: 'Maj', raccourci: 'pour basculer', nonOfficiel: 'Non officiel',
+    projets: 'Mes autres projets', kyslo: 'Créer des affiches et flyers gratuitement', meca: 'Mes boutiques : impression 3D, pièces auto et moto',
     actif: 'activé', coupe: 'coupé'
   },
   en: {
@@ -18,6 +19,7 @@ globalThis.EBN_TEXTES = {
     desc: 'Seller descriptions', descAide: 'Also darkens the listing text.',
     auto: 'Match my computer', autoAide: 'Dark only when your system is.',
     cafe: 'Buy me a coffee', langue: 'Language', maj: 'Shift', raccourci: 'to toggle', nonOfficiel: 'Unofficial',
+    projets: 'My other projects', kyslo: 'Make posters and flyers for free', meca: 'My shops: 3D prints, car and motorcycle parts',
     actif: 'on', coupe: 'off'
   }
 };
